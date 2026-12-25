@@ -1,0 +1,204 @@
+---
+import { getImage } from "astro:assets";
+import fs from "node:fs";
+import path from "node:path";
+import type { ImageMetadata } from "astro";
+import AnimateIn from "./AnimateIn.astro";
+
+const albumRoot = path.join(process.cwd(), "src", "images");
+const imageExt = /\.(jpg|jpeg|png|webp|gif|avif)$/i;
+
+// 动态导入所有相册图片（构建时静态分析，目录新增图片会自动包含）
+const albumModules = import.meta.glob(
+  "../images/**/*.{jpg,jpeg,png,webp,gif,avif}",
+  { eager: true },
+) as Record<string, { default: ImageMetadata }>;
+
+let albums: { name: string; images: string[]; mtime: number }[] = [];
+
+if (fs.existsSync(albumRoot)) {
+  const dirs = fs
+    .readdirSync(albumRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory());
+  for (const d of dirs) {
+    const dir = path.join(albumRoot, d.name);
+    const files = fs
+      .readdirSync(dir)
+      .filter((f) => imageExt.test(f))
+      .sort();
+    const images: string[] = [];
+    let mtime = 0;
+    for (const f of files) {
+      const key = Object.keys(albumModules).find((k) =>
+        k.includes(`/${d.name}/${f}`),
+      );
+      const meta = key ? albumModules[key]?.default : undefined;
+      if (meta) {
+        try {
+          const opt = await getImage({ src: meta, width: 600, format: "webp" });
+          images.push(opt.src);
+        } catch {
+          images.push("/favicon.png");
+        }
+      }
+      const t = fs.statSync(path.join(dir, f)).mtimeMs;
+      if (t > mtime) mtime = t;
+    }
+    albums.push({ name: d.name, images, mtime });
+  }
+  albums = albums
+    .filter((a) => a.images.length > 0)
+    .sort((a, b) => b.mtime - a.mtime);
+}
+---
+
+<div class="album-grid">
+    {albums.length === 0 ? (
+            <h3 class="album-empty">Chưa có album ảnh nào.</h3>
+    ) : (
+        albums.map((album, i) => (
+                <AnimateIn delay={i * 80}>
+                    <a
+                            href={`/${encodeURIComponent(album.name)}`}
+                            class="album-card-link"
+                    >
+                        <div class="album-card">
+                            <div class="album-stack">
+                                {album.images[2] && (
+                                        <img
+                                                src={album.images[2]}
+                                                alt=""
+                                                loading="lazy"
+                                                class="album-layer album-layer--back"
+                                        />
+                                )}
+                                {album.images[1] && (
+                                        <img
+                                                src={album.images[1]}
+                                                alt=""
+                                                loading="lazy"
+                                                class="album-layer album-layer--mid"
+                                        />
+                                )}
+                                {album.images[0] && (
+                                        <img
+                                                src={album.images[0]}
+                                                alt={album.name}
+                                                loading="lazy"
+                                                class="album-layer album-layer--front"
+                                        />
+                                )}
+                            </div>
+
+                            {/* 相册信息：相册名居中显示在照片框下方 */}
+                            <div class="album-meta">
+                                <h2 class="album-title">{album.name}</h2>
+                                <span class="album-count">{album.images.length} 张</span>
+                            </div>
+                        </div>
+                    </a>
+                </AnimateIn>
+        ))
+    )}
+</div>
+
+<style>
+    .album-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem; /* gap-4 */
+    }
+
+    .album-empty {
+        grid-column: span 3 / span 3; /* col-span-3 */
+        color: color-mix(in srgb, var(--color-fg, currentColor) 50%, transparent); /* text-fg/50 */
+    }
+
+    .album-card-link {
+        display: block; /* block */
+        text-decoration: none;
+        transition: all 300ms ease; /* transition-all duration-300 */
+    }
+
+    .album-card-link:hover {
+        transform: translateY(-0.125rem); /* hover:-translate-y-0.5 */
+    }
+
+    .album-card {
+        padding: 1rem; /* p-3 */
+    }
+
+    /* 三层叠加封面容器 */
+    .album-stack {
+        position: relative; /* relative */
+        aspect-ratio: 1 / 1; /* aspect-square */
+    }
+
+    .album-layer {
+        position: absolute; /* absolute */
+        inset: 0; /* inset-0 */
+        width: 100%; /* w-full */
+        height: 100%; /* h-full */
+        object-fit: cover; /* object-cover */
+        border-radius: 0.75rem; /* rounded-xl */
+    }
+
+    /* 第3张（最下层） */
+    .album-layer--back {
+        z-index: 10; /* z-10 */
+        opacity: 0.9; /* opacity-90 */
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); /* shadow-md */
+        transform: translate(-10px, 12px) rotate(-210deg) scale(0.86);
+    }
+
+    /* 第2张（中层） */
+    .album-layer--mid {
+        z-index: 20; /* z-20 */
+        opacity: 0.95; /* opacity-95 */
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); /* shadow-md */
+        transform: translate(8px, -8px) rotate(20deg) scale(0.93);
+    }
+
+    /* 第1张（最上层） */
+    .album-layer--front {
+        z-index: 30; /* z-30 */
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* shadow-lg */
+        transition: transform 300ms ease; /* transition-transform duration-300 */
+    }
+
+    .album-card-link:hover .album-layer--front {
+        transform: scale(1.03); /* group-hover:scale-[1.03] */
+    }
+
+    /* 相册信息 */
+    .album-meta {
+        margin-top: 1rem; /* mt-3 */
+        padding-inline: 0.25rem; /* px-1 */
+        text-align: center; /* text-center */
+    }
+
+    .album-title {
+        margin: 0;
+        font-size: 1rem; /* text-base */
+        line-height: 1.5rem;
+        font-weight: 700; /* font-bold */
+        color: var(--color-fg, currentColor); /* text-fg */
+        overflow: hidden; /* truncate */
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: color 200ms ease; /* transition-colors duration-200 */
+    }
+
+    .album-card-link:hover .album-title {
+        color: var(--color-accent, currentColor); /* group-hover:text-accent */
+    }
+
+    .album-count {
+        display: block; /* block */
+        margin-top: 0.25rem; /* mt-0.5 */
+        font-size: 0.75rem; /* text-xs */
+        line-height: 1rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* font-mono */
+        color: color-mix(in srgb, var(--color-fg, currentColor) 40%, transparent); /* text-fg/40 */
+    }
+</style>

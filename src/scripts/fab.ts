@@ -125,17 +125,6 @@ function handleFabClick(event: MouseEvent): void {
     return;
   }
 
-  if (target.closest("#fab-theme")) {
-    window.__toggleTheme?.(event.clientX, event.clientY);
-    return;
-  }
-
-  if (target.closest("#fab-search")) {
-    setFabOpen(false);
-    window.__openCommandPalette?.();
-    return;
-  }
-
   if (target.closest("#fab-top")) {
     setFabOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });

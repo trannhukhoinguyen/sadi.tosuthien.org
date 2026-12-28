@@ -1,0 +1,23 @@
+---
+const fallbackHref = "/";
+---
+
+<button type="button" data-back-btn data-fallback={fallbackHref}>
+    ← Quay lại
+</button>
+
+<script is:inline>
+    document.querySelectorAll('[data-back-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const fallback = btn.getAttribute('data-fallback') || '/';
+            const sameOriginReferrer =
+                document.referrer && new URL(document.referrer).origin === window.location.origin;
+
+            if (window.history.length > 1 && sameOriginReferrer) {
+                window.history.back();
+            } else {
+                window.location.assign(fallback);
+            }
+        });
+    });
+</script>

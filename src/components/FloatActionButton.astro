@@ -1,0 +1,82 @@
+---
+import { withBase } from "~/lib/helper.ts";
+import { siteConfig } from "~/site";
+import FloatActionButtonItem from "./FloatActionButtonItem.astro";
+import "~/styles/fab.css";
+import { FAB_ICONS, type FabIconName } from "~/lib/fab-icons";
+import { isExternalHref } from "~/lib/helper.ts";
+
+interface Props {
+  isHomePage?: Boolean;
+}
+
+const { isHomePage } = Astro.props as Props;
+
+const fabLinks = isHomePage
+  ? siteConfig.navigation.fab?.filter((item) => item.href !== "/")
+  : siteConfig.navigation.fab;
+---
+
+<div id="fab-root" class="fab-root" transition:persist="fab-root">
+    <div id="fab-menu" class="fab-menu" aria-hidden="true">
+        <FloatActionButtonItem
+                id="fab-top"
+                label="Top"
+                ariaLabel="Back to top"
+                icon="ArrowUp"
+                delayMs={180}
+                hiddenByDefault
+        />
+<!--
+        {
+            siteConfig.commandPalette.enabled && (
+                        <FloatActionButtonItem
+                                id="fab-search"
+                                label="Search ⌘K"
+                                ariaLabel="Search (Ctrl+K)"
+                                icon="Search"
+                                delayMs={150}
+                                monoLabel
+                        />
+            )
+        }
+
+        <div class="fab-divider"></div>
+-->
+
+        {
+            fabLinks.map((link, index) => (
+                    <FloatActionButtonItem
+                            href={isExternalHref(link.href) ? link.href : withBase(link.href)}
+                            icon={link.icon}
+                            label={link.label}
+                            delayMs={(fabLinks.length - 1 - index) * 30}
+                    />
+            ))
+        }
+    </div>
+
+    <button
+            id="fab-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+            class="fab-main"
+    >
+
+
+        <span id="fab-icon-wrap" class="fab-icon-wrap">
+            <span id="fab-icon-menu">
+                <span class="fab-icon" aria-hidden="true" set:html={FAB_ICONS.ArrowUp} />
+            </span>
+            <span id="fab-icon-close" class="fab-hidden">
+                <span class="fab-icon" aria-hidden="true" set:html={FAB_ICONS.Close} />
+            </span>
+        </span>
+    </button>
+</div>
+
+<script>
+    import { initFab } from "~/scripts/fab";
+    initFab();
+</script>

@@ -1,0 +1,87 @@
+---
+import { cn } from "~/lib/helper.ts";
+import "~/styles/fab-item.css";
+import { FAB_ICONS, type FabIconName } from "~/lib/fab-icons";
+import { isExternalHref } from "~/lib/helper.ts";
+
+interface Props {
+  href?: string;
+  id?: string;
+  label: string;
+  ariaLabel?: string;
+  icon?: FabIconName | string;
+  delayMs: number;
+  monoLabel?: boolean;
+  hiddenByDefault?: boolean;
+}
+
+const {
+  href,
+  id,
+  label,
+  ariaLabel,
+  icon,
+  delayMs,
+  monoLabel,
+  hiddenByDefault,
+} = Astro.props as Props;
+
+const key = icon?.trim();
+const iconSvg =
+  key && Object.prototype.hasOwnProperty.call(FAB_ICONS, key)
+    ? FAB_ICONS[key as FabIconName]
+    : undefined;
+
+const itemClass = [
+  "fab-stagger-item",
+  "m3-pill",
+  "fab-item",
+  hiddenByDefault && "fab-item--hidden",
+]
+  .filter(Boolean)
+  .join(" ");
+
+const tooltipClass = ["fab-tooltip", monoLabel && "fab-tooltip--mono"]
+  .filter(Boolean)
+  .join(" ");
+
+const currentOrigin = Astro.url?.origin;
+const external = isExternalHref(href, currentOrigin);
+---
+
+{
+    href ? (
+    <a
+            href={href}
+            target={external ? "_blank" : "_self"}
+            rel={external ? "noopener noreferrer" : undefined}
+            data-fab-item
+            data-fab-href={href}
+            style={`transition-delay: ${delayMs}ms`}
+            class={itemClass}
+            aria-label={ariaLabel ?? label}
+    >
+        {iconSvg ? (
+                <span class="fab-icon" aria-hidden="true" set:html={iconSvg} />
+        ) : (
+                <span class="fab-icon-fallback" title={icon}>{icon}</span>
+        )}
+        <span class={tooltipClass}>{label}</span>
+    </a>
+        ) : (
+    <button
+            id={id}
+            type="button"
+            style={`transition-delay: ${delayMs}ms`}
+            class={itemClass}
+            aria-label={ariaLabel ?? label}
+    >
+        {iconSvg ? (
+                <span class="fab-icon" aria-hidden="true" set:html={iconSvg} />
+        ) : (
+                <span class="fab-icon-fallback" title={icon}>{icon}</span>
+        )}
+        <span class={tooltipClass}>{label}</span>
+    </button>
+        )
+    }

@@ -3,6 +3,7 @@ import "~/styles/reset.css";
 import "~/styles/base.css";
 
 import smartypants from "smartypants";
+import FloatActionButton from "~/components/FloatActionButton.astro";
 
 const siteName = "Sa di chăm chỉ - Sa di thôi nghĩ";
 
@@ -13,9 +14,10 @@ export interface Props {
     src: string;
     alt: string;
   };
+  isHomePage?: Boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, isHomePage = false } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = Astro.url.pathname === "/" ? title : `${title} · ${siteName}`;
@@ -46,6 +48,7 @@ const pageTitle = Astro.url.pathname === "/" ? title : `${title} · ${siteName}`
     }
   </head>
   <body>
+    <FloatActionButton isHomePage={isHomePage} />
     <slot />
   </body>
 </html>

@@ -11,7 +11,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
 <BaseLayout
   title="Sa di chăm chỉ - Sa di thôi nghĩ"
   description="Vạn pháp quy nhất - Nhất quy hà xứ???"
->
+>cover
   <section class="justified-gallery" id="photoswipe">
     {Object.entries(images).map(async ([_path, image], index) => {
       const { default: imageData } = await image();

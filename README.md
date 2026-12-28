@@ -1,25 +1,31 @@
-![Astro Photo Grid Preview](./public/cover.png)
+Trong Thiền tông (cũng như Phật giáo Bắc truyền nói chung), Sa-di (tiếng Phạn: Śrāmaṇera, nữ là Sa-di-ni / Śrāmaṇerikā) là người mới xuất gia đã thọ 10 giới căn bản nhưng chưa thọ giới Cụ túc (Tỳ-kheo / Tỳ-kheo-ni).
 
-# Astro Photo Grid
+Về mặt chữ nghĩa, "Sa-di" có 3 ý nghĩa chính: Tức từ (dứt bỏ tâm tham ái, việc ác thế gian), Cần sách (siêng năng tu tập thiện pháp), và Cầu tịch (hướng đến sự thanh tịnh, Niết-bàn).
 
-A minimal, single-page photo gallery for [Astro](https://astro.build/). See the [demo](https://astro-photo-grid.ky.fyi)!
+Dưới đây là những nhân vật tiêu biểu được ghi lại trong các bộ Thiền sử như Cảnh Đức Truyền Đăng Lục:
 
-## Features
+1. Sa-di Cao (Cao Sa-di)
 
-- **Responsive, justified grid using modern CSS.** All layout and reflow logic is handled with pure CSS—no JS required for positioning!
-- **Automatic lightbox integration.** Images open in a full-screen preview using [Fancybox](https://fancyapps.com/fancybox/), which includes swipe, drag, pinch-to-zoom, and a customizable toolbar.
-- **Optimized image loading and sizing.** Images on the grid are optimized using Astro's [`<Image />` component](https://docs.astro.build/en/guides/images/). Images on the grid beyond the first screen are lazily loaded.
+Là nhân vật nổi tiếng nhất gắn liền với danh xưng "Sa-di" trong Thiền sử Trung Hoa, đệ tử của Thiền sư Dược Sơn Duy Nghiễm (đời Đường).
+• Cơ duyên ngộ đạo: Khi đến tham vấn Dược Sơn, sư nói mình đang trên đường đi Giang Lăng thọ giới để thoát sinh tử. Dược Sơn hỏi vặn: "Có một người không thọ giới cũng khỏi sinh tử, ngươi biết chăng?" Qua những lời đối đáp sắc bén sau đó, Sa-di Cao tỏ ngộ bản tâm.
+• Hành trạng đặc biệt: Sau khi ngộ đạo và vượt qua nhiều lần thử thách của thầy cùng các sư huynh (như Đạo Ngô, Vân Nham), sư thấy mình ở trong chúng có nhiều điều bất tiện nên xin Dược Sơn cho ra bên đường cất một am tranh, bán nước trà đãi khách qua đường và giữ nguyên hình tướng Sa-di suốt đời mà không cần đi thọ giới Cụ túc nữa.
 
-## Getting Started
+2. Ngũ Tổ Hoằng Nhẫn (Lúc làm Sa-di)
 
-1. Click "Use this template" and create a new repository.
-2. In `astro.config.mjs`, update `site` from `https://mysite.com` to your site URL.
-3. In `src/layouts/BaseLayout.astro`, update `siteName` to your site name.
-4. Replace the items in `src/images` with your own photos.
-5. Good to go!
+Trước khi trở thành Tổ thứ 5 của Thiền tông Trung Hoa, ngài Hoằng Nhẫn xuất gia từ nhỏ và trải qua quãng thời gian dài làm Sa-di dưới sự dìu dắt của Tứ Tổ Đạo Tín trên núi Song Phong.
+• Điểm nhấn tu tập: Khác với những Sa-di chỉ lo tụng niệm, Sa-di Hoằng Nhẫn nổi tiếng với hạnh khiêm cung, ít nói, ngày ngày chuyên tâm làm các việc lao tác nặng nhọc như chẻ củi, giã gạo, làm vườn. Chính sự chuyên nhất trong từng động tác lao động đời thường này đã giúp ngài thấu triệt Thiền cơ và được Tứ Tổ truyền y bát.
 
-## Credits
+3. Thiền sư Thạch Đầu Hi Thiên (Lúc làm Sa-di dưới trướng Lục Tổ)
 
-- CSS-only justified gallery layout from [Helmut Wandl](https://medium.com/@ehtmlu/css-image-grid-gallery-4ec8824560a1) and [SmolCSS](https://smolcss.dev/#smol-aspect-ratio-gallery)
-- [Fancybox](https://fancyapps.com/fancybox/) lightbox
-- All demo images from [Unsplash](https://unsplash.com/)
+Thạch Đầu Hi Thiên (tác giả bài Tham Đồng Khế nổi tiếng) xuất gia làm Sa-di dưới sự giáo dưỡng của Lục Tổ Huệ Năng tại Tào Khê.
+• Cơ duyên đặc biệt: Khi Lục Tổ sắp nhập diệt, Sa-di Hi Thiên hỏi thầy sau khi thầy mất thì mình nên nương tựa vào ai. Lục Tổ chỉ đáp một chữ: "Tầm tư" (vừa có nghĩa là suy nghĩ, vừa là tên ngọn núi Thanh Nguyên Hành Tư). Sau khi Lục Tổ viên tịch, Hi Thiên vẫn giữ thân phận Sa-di ngồi thiền tĩnh tọa nhiều năm cho đến khi được sư huynh nhắc nhở mới tìm đến tham vấn Thiền sư Hành Tư và đại ngộ.
+
+4. Thiền sư Câu Chi (Ngộ đạo qua hình ảnh một chú Sa-di)
+
+Dù nhân vật chính là Thiền sư Câu Chi, nhưng bước ngoặt giác ngộ của ngài lại gắn liền với một chú Sa-di vô danh ở am Thiên Long.
+• Giai thoại "Nhất chỉ thiền": Khi Câu Chi còn đang lúng túng trước câu hỏi của ni cô Thực Tế, Thiền sư Thiên Long đến thăm. Câu Chi kể lại sự tình, Thiên Long liền giơ một ngón tay lên, Câu Chi lập tức đại ngộ. Sau này, một chú Sa-di hầu hạ Câu Chi cũng bắt chước giơ một ngón tay mỗi khi có khách hỏi Phật pháp. Khi Câu Chi dùng dao cắt đứt ngón tay của chú Sa-di, chú đau đớn bỏ chạy, Câu Chi gọi giật lại; chú quay đầu nhìn, Câu Chi giơ một ngón tay lên — ngay khoảnh khắc đó, chú Sa-di liền đại ngộ.
+
+5. Sa-di Đàm Thạnh (Thiền sư Vân Nham Đàm Thạnh lúc trẻ)
+
+Vân Nham Đàm Thạnh (thầy của Tổ Động Sơn Lương Giới) ban đầu xuất gia làm Sa-di dưới sự chỉ dạy của Thiền sư Bách Trượng Hoài Hải suốt 20 năm nhưng chưa ngộ đạo.
+• Hành trình cầu pháp: Sau khi Bách Trượng viên tịch, ngài rời đi tham vấn Dược Sơn Duy Nghiễm. Qua những cuộc đối đáp tưởng chừng vụn vặt về việc "thổi lửa" và "vẫy quạt", ngài mới vỡ lẽ được ý chỉ Thiền tông.
